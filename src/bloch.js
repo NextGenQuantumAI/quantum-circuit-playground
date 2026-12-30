@@ -107,23 +107,23 @@ export class BlochRenderer {
     const cy = height / 2;
     const radius = Math.min(width, height) * 0.35;
 
-    // Outer sphere glow
+    // Subtle sphere tint
     const grad = ctx.createRadialGradient(
-      cx - radius * 0.25,
-      cy - radius * 0.25,
-      radius * 0.1,
+      cx - radius * 0.28,
+      cy - radius * 0.28,
+      radius * 0.08,
       cx,
       cy,
       radius
     );
-    grad.addColorStop(0, 'rgba(56, 189, 248, 0.10)');
-    grad.addColorStop(1, 'rgba(15, 23, 42, 0.35)');
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(1, '#ebe8e0');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.strokeStyle = '#18181b';
     ctx.lineWidth = 1.25;
     ctx.stroke();
 
@@ -132,7 +132,7 @@ export class BlochRenderer {
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
-      if (dashed) ctx.setLineDash([4, 4]);
+      if (dashed) ctx.setLineDash([3, 3]);
       ctx.beginPath();
       const steps = 64;
       for (let i = 0; i <= steps; i++) {
@@ -146,9 +146,9 @@ export class BlochRenderer {
       ctx.restore();
     };
 
-    drawCircle((a) => [Math.cos(a), Math.sin(a), 0], 'rgba(148, 163, 184, 0.28)', false);
-    drawCircle((a) => [Math.cos(a), 0, Math.sin(a)], 'rgba(148, 163, 184, 0.15)', true);
-    drawCircle((a) => [0, Math.cos(a), Math.sin(a)], 'rgba(148, 163, 184, 0.15)', true);
+    drawCircle((a) => [Math.cos(a), Math.sin(a), 0], 'rgba(24, 24, 27, 0.35)', false);
+    drawCircle((a) => [Math.cos(a), 0, Math.sin(a)], 'rgba(24, 24, 27, 0.16)', true);
+    drawCircle((a) => [0, Math.cos(a), Math.sin(a)], 'rgba(24, 24, 27, 0.16)', true);
 
     // Draw axes
     const axes = [
@@ -157,14 +157,14 @@ export class BlochRenderer {
       { from: [0, 0, -1], to: [0, 0, 1], labelPos: [0, 0, 1.18], label: '|0⟩', negLabel: '|1⟩', negPos: [0, 0, -1.18] },
     ];
 
-    ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     for (const axis of axes) {
       const p0 = this._project(...axis.from, cx, cy, radius);
       const p1 = this._project(...axis.to, cx, cy, radius);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.strokeStyle = 'rgba(24, 24, 27, 0.32)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(p0.sx, p0.sy);
@@ -172,16 +172,16 @@ export class BlochRenderer {
       ctx.stroke();
 
       const lp = this._project(...axis.labelPos, cx, cy, radius);
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = '#18181b';
       ctx.fillText(axis.label, lp.sx, lp.sy);
 
       const nlp = this._project(...axis.negPos, cx, cy, radius);
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#57534e';
       ctx.fillText(axis.negLabel, nlp.sx, nlp.sy);
     }
 
     // Draw origin dot
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#78716c';
     ctx.beginPath();
     ctx.arc(cx, cy, 3, 0, Math.PI * 2);
     ctx.fill();
@@ -195,7 +195,7 @@ export class BlochRenderer {
       // Shadow projection onto equator
       const eqTip = this._project(x, y, 0, cx, cy, radius);
       ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.strokeStyle = 'rgba(234, 88, 12, 0.45)';
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -205,8 +205,8 @@ export class BlochRenderer {
       ctx.restore();
 
       // Main state vector line
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 2.75;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(tip.sx, tip.sy);
@@ -215,7 +215,7 @@ export class BlochRenderer {
       // Arrowhead
       const angle = Math.atan2(tip.sy - cy, tip.sx - cx);
       const headLen = 10;
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#ea580c';
       ctx.beginPath();
       ctx.moveTo(tip.sx, tip.sy);
       ctx.lineTo(
@@ -231,11 +231,11 @@ export class BlochRenderer {
     }
 
     // State point
-    ctx.fillStyle = len > 0.02 ? '#f472b6' : '#fbbf24';
+    ctx.fillStyle = len > 0.02 ? '#ea580c' : '#18181b';
     ctx.beginPath();
-    ctx.arc(tip.sx, tip.sy, 5, 0, Math.PI * 2);
+    ctx.arc(tip.sx, tip.sy, 4.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#0f172a';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 

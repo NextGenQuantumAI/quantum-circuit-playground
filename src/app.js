@@ -99,12 +99,13 @@ function formatComplex(c) {
   return `${re.toFixed(2)}${sign}${Math.abs(im).toFixed(2)}i`;
 }
 
-function phaseColor(amp) {
+function formatPhase(amp) {
   const prob = cAbs2(amp);
-  if (prob < 1e-6) return '#334155';
-  const angle = cArg(amp); // -pi to pi
-  const hue = Math.round(((angle + Math.PI) / (2 * Math.PI)) * 360);
-  return `hsl(${hue}, 80%, 58%)`;
+  if (prob < 1e-6) return '';
+  let deg = Math.round((cArg(amp) * 180) / Math.PI);
+  if (deg === -180) deg = 180;
+  if (Object.is(deg, -0)) deg = 0;
+  return `∠${deg}°`;
 }
 
 function trimTrailingEmptyColumns() {
@@ -415,7 +416,7 @@ function renderCircuit() {
 
         const line = document.createElement('div');
         line.className = 'connector-line';
-        const left = topRect.left - gridRect.left + topRect.width / 2 - 1.5;
+        const left = topRect.left - gridRect.left + topRect.width / 2 - 1;
         const top = topRect.top - gridRect.top + topRect.height / 2;
         const height = botRect.top - topRect.top;
         line.style.left = `${left}px`;
@@ -453,12 +454,14 @@ function renderStateBars() {
     const fill = document.createElement('div');
     fill.className = 'bar-fill';
     fill.style.width = `${(p * 100).toFixed(2)}%`;
-    fill.style.background = phaseColor(sv[i]);
     track.appendChild(fill);
 
+    const phase = formatPhase(sv[i]);
     const meta = document.createElement('div');
     meta.className = 'bar-meta';
-    meta.textContent = `${(p * 100).toFixed(1)}% · ${formatComplex(sv[i])}`;
+    meta.textContent = phase
+      ? `${(p * 100).toFixed(1)}% · ${formatComplex(sv[i])} · ${phase}`
+      : `${(p * 100).toFixed(1)}% · ${formatComplex(sv[i])}`;
 
     row.appendChild(basis);
     row.appendChild(track);
@@ -536,9 +539,8 @@ function renderMeasurements() {
     track.className = 'bar-track';
 
     const fill = document.createElement('div');
-    fill.className = 'bar-fill';
+    fill.className = 'bar-fill measurement-fill';
     fill.style.width = `${pct.toFixed(2)}%`;
-    fill.style.background = '#38bdf8';
     track.appendChild(fill);
 
     const meta = document.createElement('div');

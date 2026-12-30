@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum Circuit Playground</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='bold' fill='white'%3E|%CF%88%E2%9F%A9%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318181b'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23f6f5f1' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='22' font-weight='bold' fill='%23ea580c'%3E|%CF%88%E2%9F%A9%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">|ψ⟩</div>
+        <div class="brand-code" aria-hidden="true">QC-04</div>
         <div>
           <h1 id="app-title">Quantum Circuit Playground</h1>
-          <p id="app-subtitle" class="subtitle">Interactive statevector simulator &amp; Bloch sphere visualizer</p>
+          <p id="app-subtitle" class="subtitle">Statevector simulator &amp; Bloch sphere visualizer</p>
         </div>
       </div>
 
@@ -52,15 +52,21 @@
           <div class="gate-buttons" id="single-gates"></div>
         </div>
 
+        <div class="palette-divider" aria-hidden="true"></div>
+
         <div class="palette-group">
           <span class="group-title" id="lbl-rotations">Rotations</span>
-          <div class="gate-buttons" id="rotation-gates"></div>
-          <div class="angle-control" id="angle-control">
-            <span id="lbl-angle">Angle (θ)</span>
-            <input type="range" id="angle-slider" min="-180" max="180" step="15" value="90" />
-            <code id="angle-readout">π/2 (90°)</code>
+          <div class="rotations-row">
+            <div class="gate-buttons" id="rotation-gates"></div>
+            <div class="angle-control" id="angle-control">
+              <span id="lbl-angle">Angle (θ)</span>
+              <input type="range" id="angle-slider" min="-180" max="180" step="15" value="90" />
+              <code id="angle-readout">π/2 (90°)</code>
+            </div>
           </div>
         </div>
+
+        <div class="palette-divider" aria-hidden="true"></div>
 
         <div class="palette-group">
           <span class="group-title" id="lbl-two-qubit">Two-Qubit</span>
@@ -110,7 +116,7 @@
           <div class="segmented" id="bloch-qubit-tabs"></div>
         </div>
         <div class="bloch-body">
-          <canvas id="bloch-canvas" width="300" height="300"></canvas>
+          <canvas id="bloch-canvas" width="280" height="280"></canvas>
           <div class="bloch-stats" id="bloch-stats"></div>
         </div>
       </section>
@@ -120,7 +126,7 @@
           <h2 id="lbl-measurement-title">Measurement Simulator</h2>
           <div class="measure-controls">
             <label class="shots-label">
-              <span id="lbl-shots">Shots</span>:
+              <span id="lbl-shots">Shots</span>
               <select id="shots-select" class="select-input">
                 <option value="100">100</option>
                 <option value="1000" selected>1,000</option>

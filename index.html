@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Circuit Playground</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='bold' fill='white'%3E|%CF%88%E2%9F%A9%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">|ψ⟩</div>
+        <div>
+          <h1 id="app-title">Quantum Circuit Playground</h1>
+          <p id="app-subtitle" class="subtitle">Interactive statevector simulator &amp; Bloch sphere visualizer</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group">
+          <span class="control-label" id="lbl-qubits">Qubits</span>
+          <div class="segmented" id="qubit-selector" role="group" aria-label="Qubit count">
+            <button type="button" data-qubits="1">1Q</button>
+            <button type="button" data-qubits="2" class="active">2Q</button>
+            <button type="button" data-qubits="3">3Q</button>
+            <button type="button" data-qubits="4">4Q</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="preset-select" id="lbl-presets">Presets</label>
+          <select id="preset-select" class="select-input">
+            <option value="">Choose a preset...</option>
+          </select>
+        </div>
+
+        <div class="segmented" id="lang-selector" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="id">ID</button>
+        </div>
+
+        <button type="button" id="btn-clear" class="btn btn-secondary">Clear</button>
+      </div>
+    </header>
+
+    <section class="panel palette-panel">
+      <div class="palette-groups">
+        <div class="palette-group">
+          <span class="group-title" id="lbl-single-qubit">Single-Qubit</span>
+          <div class="gate-buttons" id="single-gates"></div>
+        </div>
+
+        <div class="palette-group">
+          <span class="group-title" id="lbl-rotations">Rotations</span>
+          <div class="gate-buttons" id="rotation-gates"></div>
+          <div class="angle-control" id="angle-control">
+            <span id="lbl-angle">Angle (θ)</span>
+            <input type="range" id="angle-slider" min="-180" max="180" step="15" value="90" />
+            <code id="angle-readout">π/2 (90°)</code>
+          </div>
+        </div>
+
+        <div class="palette-group">
+          <span class="group-title" id="lbl-two-qubit">Two-Qubit</span>
+          <div class="gate-buttons" id="two-gates"></div>
+        </div>
+      </div>
+
+      <div class="palette-hint" id="palette-hint"></div>
+    </section>
+
+    <section class="panel circuit-panel">
+      <div class="panel-header">
+        <div>
+          <h2 id="lbl-circuit-title">Quantum Circuit</h2>
+          <p class="panel-sub" id="lbl-circuit-sub">Click an empty slot to add a gate, or click a placed gate to remove it.</p>
+        </div>
+        <div class="step-controls">
+          <span id="lbl-step" class="step-badge">Step 0 / 0</span>
+          <input type="range" id="step-slider" min="0" max="0" value="0" />
+          <button type="button" id="btn-step-all" class="btn btn-small">All</button>
+        </div>
+      </div>
+
+      <div class="circuit-scroll">
+        <div class="circuit-grid" id="circuit-grid"></div>
+      </div>
+    </section>
+
+    <main class="viz-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="lbl-probabilities-title">State Probabilities &amp; Amplitudes</h2>
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggle-hide-zero" />
+            <span id="lbl-hide-zero">Hide zero states</span>
+          </label>
+        </div>
+        <div id="state-bars" class="state-bars"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="lbl-bloch-title">Bloch Sphere</h2>
+            <p class="panel-sub" id="lbl-bloch-drag">Drag sphere to rotate view</p>
+          </div>
+          <div class="segmented" id="bloch-qubit-tabs"></div>
+        </div>
+        <div class="bloch-body">
+          <canvas id="bloch-canvas" width="300" height="300"></canvas>
+          <div class="bloch-stats" id="bloch-stats"></div>
+        </div>
+      </section>
+
+      <section class="panel measurement-panel">
+        <div class="panel-header">
+          <h2 id="lbl-measurement-title">Measurement Simulator</h2>
+          <div class="measure-controls">
+            <label class="shots-label">
+              <span id="lbl-shots">Shots</span>:
+              <select id="shots-select" class="select-input">
+                <option value="100">100</option>
+                <option value="1000" selected>1,000</option>
+                <option value="5000">5,000</option>
+                <option value="10000">10,000</option>
+              </select>
+            </label>
+            <button type="button" id="btn-run-shots" class="btn btn-primary">Run Shots</button>
+            <button type="button" id="btn-measure-once" class="btn btn-secondary">Measure Once</button>
+          </div>
+        </div>
+        <div id="single-outcome-banner" class="single-outcome hidden"></div>
+        <div id="measurement-bars" class="measurement-bars"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
